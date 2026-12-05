@@ -1,0 +1,74 @@
+{
+  "pescadores": {
+    "id": "pescadores",
+    "nombre": "Don Teófilo",
+    "cargo": "Vocero de Pescadores · Sector Bajo",
+    "imagen": "./assets/img/personajes/pescadores.png",
+    "color_acento": "var(--accent-river)",
+    "voz_pitch": 0.9
+  },
+  "matrona": {
+    "id": "matrona",
+    "nombre": "Doña Eulalia",
+    "cargo": "Matrona y Lideresa de la Vereda",
+    "imagen": "./assets/img/personajes/matrona.png",
+    "color_acento": "var(--accent-earth)",
+    "voz_pitch": 1.05
+  },
+  "agricultores": {
+    "id": "agricultores",
+    "nombre": "Compadre Aurelio",
+    "cargo": "Asociación de Parceleros",
+    "imagen": "./assets/img/personajes/agricultores.png",
+    "color_acento": "var(--accent-crop)",
+    "voz_pitch": 0.95
+  },
+  "cientificos": {
+    "id": "cientificos",
+    "nombre": "Dra. Clara Valdés",
+    "cargo": "Modeladora Hidrológica · ONRH (Cuenca)",
+    "imagen": "./assets/img/personajes/cientificos.png",
+    "color_acento": "var(--accent-tech)",
+    "voz_pitch": 1.15
+  },
+  "banco": {
+    "id": "banco",
+    "nombre": "Dr. Álvaro Mendoza",
+    "cargo": "Gerente Regional · Banco Agrario",
+    "imagen": "./assets/img/personajes/banco.png",
+    "color_acento": "var(--accent-bank)",
+    "voz_pitch": 0.85
+  },
+  "gobierno": {
+    "id": "gobierno",
+    "nombre": "Delegado Restrepo",
+    "cargo": "Enviado del Gobierno Central",
+    "imagen": "./assets/img/personajes/gobierno.png",
+    "color_acento": "var(--accent-state)",
+    "voz_pitch": 1.0
+  },
+  "gato": {
+    "id": "gato",
+    "nombre": "Michi",
+    "cargo": "Inspector Felino del Archivo",
+    "imagen": "./assets/img/personajes/gato.png",
+    "color_acento": "var(--accent-cat)",
+    "voz_pitch": 1.4
+  },
+  "anciano": {
+    "id": "anciano",
+    "nombre": "Abuelo Jacinto",
+    "cargo": "Memoria Viva de Caño Hondo (92 años)",
+    "imagen": "./assets/img/personajes/anciano.png",
+    "color_acento": "var(--accent-elder)",
+    "voz_pitch": 0.8
+  },
+  "periodista": {
+    "id": "periodista",
+    "nombre": "Valeria Ríos",
+    "cargo": "Cronista · El Cronista de La Mojana",
+    "imagen": "./assets/img/personajes/periodista.png",
+    "color_acento": "var(--accent-press)",
+    "voz_pitch": 1.1
+  }
+}

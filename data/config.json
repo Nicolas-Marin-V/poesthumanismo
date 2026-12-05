@@ -1,0 +1,84 @@
+{
+  "juego": {
+    "titulo": "Mesa de Riesgo: Caño Hondo",
+    "subtitulo": "La Mojana · Octubre – Diciembre 2038",
+    "anio_inicio": 2038,
+    "anio_desenlace": 2053,
+    "moneda_prefijo": "$",
+    "moneda_sufijo": "M"
+  },
+  "estado_inicial": {
+    "presupuesto": 280,
+    "arraigo": 65,
+    "respaldo": 50,
+    "riesgo_cuenca": 75,
+    "incertidumbre": 15
+  },
+  "limites": {
+    "presupuesto_min": 0,
+    "presupuesto_max": 3000,
+    "metricas_min": 0,
+    "metricas_max": 100
+  },
+  "indicadores": [
+    {
+      "id": "presupuesto",
+      "etiqueta": "Caja Municipal",
+      "icono": "💰",
+      "tipo": "moneda",
+      "invertido": false
+    },
+    {
+      "id": "arraigo",
+      "etiqueta": "Arraigo Social",
+      "icono": "🏘️",
+      "tipo": "porcentaje",
+      "invertido": false
+    },
+    {
+      "id": "respaldo",
+      "etiqueta": "Respaldo Institucional",
+      "icono": "🏛️",
+      "tipo": "porcentaje",
+      "invertido": false
+    },
+    {
+      "id": "riesgo_cuenca",
+      "etiqueta": "Riesgo Cuenca",
+      "icono": "🌊",
+      "tipo": "porcentaje",
+      "invertido": true
+    }
+  ],
+  "reglas_acoplamiento": {
+    "umbral_panico_bancario": 30,
+    "penalizacion_cuenca_por_fuga": 7,
+    "umbral_abandono_social": 25,
+    "penalizacion_respaldo_por_exodo": 6
+  },
+  "flags_iniciales": {
+    "confianza_nativos": 0,
+    "confianza_cientificos": 0,
+    "datos_locales_integrados": false,
+    "boletin_publico": false,
+    "obra_temprana": false,
+    "sabotaje_activo": false,
+    "criterio_parada_aplicado": false,
+    "deuda_contratistas": false
+  },
+  "intro_periodista": [
+    "Buenas tardes. Soy Valeria Ríos, cronista de El Cronista de La Mojana. Llevo meses reconstruyendo lo que ocurrió en Caño Hondo desde aquel último trimestre de 2038.",
+    "Hoy, quince años después de que el modelo Cuenca lanzara aquella advertencia del 75 %, estamos preparando una edición conmemorativa sobre cómo se gobernó esta crisis.",
+    "Ya vimos lo que pasó con el río y con la vereda. Antes de cerrar la rotativa, quisiera hacerle dos preguntas directas para que quede su testimonio en el periódico."
+  ],
+  "entrevista_periodista": [
+    {
+      "pregunta": "Mirando atrás hacia lo que ocurrió en estos quince años: ¿cómo decidió cuánto creerle al pronóstico de Cuenca sin ahogar al pueblo ni ignorar el peligro del río?",
+      "placeholder": "Escribe tu reflexión sobre cómo equilibraste el modelo climático y las decisiones..."
+    },
+    {
+      "pregunta": "Para los futuros alcaldes de La Mojana que lean esta edición: ¿qué costo asumió usted consciente de sus riesgos, y cuándo diría que hay que dejar de invertir en un territorio?",
+      "placeholder": "Escribe tu postura sobre el costo asumido y el criterio para dejar de invertir..."
+    }
+  ]
+}

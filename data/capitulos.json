@@ -1,0 +1,626 @@
+[
+  {
+    "mes": 1,
+    "titulo": "Mes 1 · Los Susurros del Agua",
+    "subtitulo": "Octubre 2038 · Caja chica municipal y alertas de la vereda",
+    "fondo": "./assets/img/fondos/oficina_mes1.jpg",
+    "introduccion": "El ventilador de techo rechina en tu oficina de madera. Aún no llega el informe nacional ni los millones de Bogotá, pero los viejos de Caño Hondo dicen que el río está cambiando de maña.",
+    "eventos": [
+      {
+        "id": "m1_e1_pescadores",
+        "escena_personajes": ["pescadores"],
+        "dialogos": [
+          { "hablante": "pescadores", "texto": "¡Buenos días le dé Dios, coordinador! Perdone el barro en las botas, pero vengo derechito del caño El Silencio." },
+          { "hablante": "pescadores", "texto": "Eso allá atrás parece un potrero de taruya y lodo. Esta madrugada se quedó encallada la canoa de los Rivas cargada de bocachico." },
+          { "hablante": "pescadores", "texto": "Si no destapamos ese caño a pala antes de que apriete noviembre, la ciénaga no tiene por dónde respirar. Con $90M movemos veinte muchachos esta misma semana." }
+        ],
+        "opciones": [
+          {
+            "texto": "Financiar cuadrillas locales ($90M)",
+            "requiere_presupuesto": 90,
+            "efectos": { "presupuesto": -90, "arraigo": 8, "respaldo": 0, "riesgo_cuenca": -6, "incertidumbre": -2 },
+            "set_flags": { "confianza_nativos": 2, "obra_temprana": true },
+            "hablante_respuesta": "pescadores",
+            "respuesta": "¡Así se habla! Mañana antes de que cante el gallo estamos metidos en el barro sacando sedimentos."
+          },
+          {
+            "texto": "Organizar convite comunitario sin pago, solo tinto y panela ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": -2, "respaldo": 0, "riesgo_cuenca": -2, "incertidumbre": 0 },
+            "set_flags": { "confianza_nativos": 1 },
+            "hablante_respuesta": "pescadores",
+            "respuesta": "La gente está apretada de plata, coordinador, pero por la vereda ponemos el lomo. Eso sí, avanzaremos más despacio."
+          },
+          {
+            "texto": "Decirles que esperen la maquinaria nacional ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": -7, "respaldo": 2, "riesgo_cuenca": 3, "incertidumbre": 0 },
+            "set_flags": { "confianza_nativos": -2 },
+            "hablante_respuesta": "pescadores",
+            "respuesta": "Las máquinas de Bogotá llegan cuando ya los peces nadan dentro de la sala de la alcaldía. Quédese con su papel."
+          }
+        ]
+      },
+      {
+        "id": "m1_e2_gato",
+        "escena_personajes": ["gato"],
+        "dialogos": [
+          { "hablante": "narrador", "texto": "Un silencio pesado queda en la oficina hasta que se escucha un golpe seco detrás del archivador metálico." },
+          { "hablante": "gato", "texto": "¡Mrrrau! Michi salta sobre tu escritorio con una rana de plástico en la boca, la suelta encima del mapa del sector bajo y empieza a rascar una esquina húmeda de la pared." },
+          { "hablante": "narrador", "texto": "El pañete está abombado y huele a tierra mojada, justo encima de las cajas con los censos de la vereda." }
+        ],
+        "opciones": [
+          {
+            "texto": "Pagarle al maestro Obras para resanar esa humedad ($25M)",
+            "requiere_presupuesto": 25,
+            "efectos": { "presupuesto": -25, "arraigo": 2, "respaldo": 3, "riesgo_cuenca": -2, "incertidumbre": -2 },
+            "set_flags": {},
+            "hablante_respuesta": "gato",
+            "respuesta": "Al abrir el muro descubren una filtración del desagüe viejo. Michi se acurruca sobre tu teclado a dormir."
+          },
+          {
+            "texto": "Correr el archivador a mano y darle un pedazo de queso ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": 1, "respaldo": 0, "riesgo_cuenca": 0, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "gato",
+            "respuesta": "Salvas los censos de mojarse. Michi acepta el queso como tributo oficial y se marcha por la ventana."
+          }
+        ]
+      },
+      {
+        "id": "m1_e3_matrona_agricultores",
+        "escena_personajes": ["matrona", "agricultores"],
+        "dialogos": [
+          { "hablante": "matrona", "texto": "Con permiso, hijo. Traigo al compadre Aurelio porque en el sector bajo ya no dormimos tranquilos." },
+          { "hablante": "agricultores", "texto": "Es que mire, coordinador: el agua filtrada ya me pudrió dos hectáreas de yuca cerca del jarillón viejo, y el banco me respira en la nuca." },
+          { "hablante": "matrona", "texto": "Y los abuelos de la orilla no tienen cómo salir si el río crece de noche. Necesitamos adecuar la escuela alta como albergue y entregar semillas resistentes antes de que pase octubre." }
+        ],
+        "opciones": [
+          {
+            "texto": "Financiar albergue escolar y semillas resistentes ($110M)",
+            "requiere_presupuesto": 110,
+            "efectos": { "presupuesto": -110, "arraigo": 11, "respaldo": 4, "riesgo_cuenca": -5, "incertidumbre": 0 },
+            "set_flags": { "confianza_nativos": 2 },
+            "hablante_respuesta": "matrona",
+            "respuesta": "Dios se lo pague, muchacho. Hoy mismo pongo a las mujeres a limpiar los salones y Aurelio reparte la semilla."
+          },
+          {
+            "texto": "Priorizar solo el albergue de los abuelos ($65M)",
+            "requiere_presupuesto": 65,
+            "efectos": { "presupuesto": -65, "arraigo": 6, "respaldo": -2, "riesgo_cuenca": -2, "incertidumbre": 0 },
+            "set_flags": { "confianza_nativos": 1 },
+            "hablante_respuesta": "agricultores",
+            "respuesta": "Bueno, primero los viejos, eso no se discute. Pero los parceleros quedamos en la cuerda floja."
+          },
+          {
+            "texto": "No gastar caja todavía; pedir calma a la vereda ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": -9, "respaldo": 2, "riesgo_cuenca": 4, "incertidumbre": 0 },
+            "set_flags": { "confianza_nativos": -2 },
+            "hablante_respuesta": "matrona",
+            "respuesta": "La calma no tapa goteras, coordinador. Cuando suene la campana de emergencia no diga que no le avisamos."
+          }
+        ]
+      },
+      {
+        "id": "m1_e4_anciano",
+        "escena_personajes": ["anciano"],
+        "dialogos": [
+          { "hablante": "anciano", "texto": "¿Aquí es donde reparten los remedios pa' la reuma o es la alcaldía? ¡Ah, eres el nieto de don Hernando!" },
+          { "hablante": "anciano", "texto": "Escúchame bien: en el año 70 los cachacos vinieron con teodolitos y pusieron cemento donde las babillas hacen nido." },
+          { "hablante": "anciano", "texto": "El agua tiene memoria, muchacho. Por donde camina la babilla en verano, por ahí mismo pasa el río bravucono en invierno." }
+        ],
+        "opciones": [
+          {
+            "texto": "Pagarle el almuerzo y dibujar sus marcas en el mapa ($15M)",
+            "requiere_presupuesto": 15,
+            "efectos": { "presupuesto": -15, "arraigo": 4, "respaldo": 0, "riesgo_cuenca": -4, "incertidumbre": -3 },
+            "set_flags": { "datos_locales_integrados": true },
+            "hablante_respuesta": "anciano",
+            "respuesta": "Ese sancocho estuvo bueno. Guarda ese mapa, que vale más que diez computadores juntos."
+          },
+          {
+            "texto": "Escucharlo con respeto y anotar en tu libreta ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": 2, "respaldo": 0, "riesgo_cuenca": -2, "incertidumbre": -1 },
+            "set_flags": { "datos_locales_integrados": true },
+            "hablante_respuesta": "anciano",
+            "respuesta": "Al menos sabes oír a los viejos. Eso ya es ganancia en este pueblo."
+          }
+        ]
+      },
+      {
+        "id": "m1_e5_agricultores_dique",
+        "escena_personajes": ["agricultores"],
+        "dialogos": [
+          { "hablante": "agricultores", "texto": "Coordinador, tres finqueros grandes de la parte alta están desviando una acequia hacia nuestro lado para secar sus potreros." },
+          { "hablante": "agricultores", "texto": "Si no mandamos una inspección y ponemos trinchos de madera hoy mismo, toda esa agua nos va a caer encima antes de noviembre." }
+        ],
+        "opciones": [
+          {
+            "texto": "Construir trinchos de contención y sellar el desvío ($55M)",
+            "requiere_presupuesto": 55,
+            "efectos": { "presupuesto": -55, "arraigo": 6, "respaldo": -3, "riesgo_cuenca": -4, "incertidumbre": 0 },
+            "set_flags": { "confianza_nativos": 1 },
+            "hablante_respuesta": "agricultores",
+            "respuesta": "Los finqueros quedaron bravos, pero nuestras parcelas respiran otra vez."
+          },
+          {
+            "texto": "Emitir solo una notificación escrita sin obra física ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": -5, "respaldo": 3, "riesgo_cuenca": 4, "incertidumbre": 0 },
+            "set_flags": { "confianza_nativos": -1 },
+            "hablante_respuesta": "agricultores",
+            "respuesta": "El papel aguanta todo, coordinador, pero el agua no lee resoluciones."
+          }
+        ]
+      },
+      {
+        "id": "m1_e6_cierre_octubre",
+        "escena_personajes": ["pescadores", "matrona"],
+        "dialogos": [
+          { "hablante": "matrona", "texto": "Se acaba octubre, hijo. Acaba de llegar un telegrama diciendo que mañana aterrizan unos doctores de Bogotá con una máquina que predice el futuro del río." },
+          { "hablante": "pescadores", "texto": "Dicen que nos van a poner una nota como en el colegio. ¿Usted va a gobernar con lo que diga ese aparato o con la gente que vive aquí?" }
+        ],
+        "opciones": [
+          {
+            "texto": "Prometer que ningún modelo decidirá sin la comunidad ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": 5, "respaldo": -3, "riesgo_cuenca": 0, "incertidumbre": 0 },
+            "set_flags": { "confianza_nativos": 1 },
+            "hablante_respuesta": "pescadores",
+            "respuesta": "Eso queríamos oír. Aquí estaremos firmes cuando lleguen esos señores."
+          },
+          {
+            "texto": "Mantener postura neutral hasta ver los datos ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": 0, "respaldo": 3, "riesgo_cuenca": 0, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "matrona",
+            "respuesta": "Está bien ser prudente, pero no deje que los números le borren la cara de sus vecinos."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mes": 2,
+    "titulo": "Mes 2 · El Boletín y la Chequera",
+    "subtitulo": "Noviembre 2038 · El 75 % de Cuenca, los fondos centrales y el pánico bancario",
+    "fondo": "./assets/img/fondos/oficina_mes2.jpg",
+    "introduccion": "Noviembre llega con cielos plomizos y visitas de corbata. El Observatorio Nacional publica el boletín del modelo Cuenca: 75 % de probabilidad de que el sector bajo sea inviable en 15 años.",
+    "eventos": [
+      {
+        "id": "m2_e1_gobierno",
+        "escena_personajes": ["gobierno"],
+        "dialogos": [
+          { "hablante": "gobierno", "texto": "Coordinador, vengo directo del Ministerio en Bogotá. El presidente leyó la alerta de La Mojana y autorizó una partida extraordinaria para Caño Hondo." },
+          { "hablante": "gobierno", "texto": "Traigo $920M listos para girar hoy mismo. Pero el convenio exige dedicar parte del presupuesto a estudios técnicos y planes de reubicación ordenada." },
+          { "hablante": "gobierno", "texto": "Si prefiere manejar la plata sin interventoría central, solo puedo liberarle $640M de libre destinación." }
+        ],
+        "opciones": [
+          {
+            "texto": "Firmar el convenio completo con vigilancia nacional (+$920M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 920, "arraigo": -4, "respaldo": 12, "riesgo_cuenca": 0, "incertidumbre": -2 },
+            "set_flags": {},
+            "hablante_respuesta": "gobierno",
+            "respuesta": "Excelente. Los fondos ya están en la cuenta del municipio. Bogotá estará observando cada peso."
+          },
+          {
+            "texto": "Aceptar el giro menor con autonomía local (+$640M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 640, "arraigo": 6, "respaldo": -5, "riesgo_cuenca": 0, "incertidumbre": 2 },
+            "set_flags": { "confianza_nativos": 1 },
+            "hablante_respuesta": "gobierno",
+            "respuesta": "Es su prerrogativa municipal, coordinador, pero no espere rescates extra en diciembre."
+          }
+        ]
+      },
+      {
+        "id": "m2_e2_cientificos_pescadores",
+        "escena_personajes": ["cientificos", "pescadores"],
+        "dialogos": [
+          { "hablante": "cientificos", "texto": "Coordinador, soy la Dra. Valdés del ONRH. Nuestro modelo Cuenca integró imágenes satelitales y series de lluvia: hay un 75 % de probabilidad de inviabilidad en 15 años." },
+          { "hablante": "pescadores", "texto": "¡Con todo respeto, doctora, su satélite no ve debajo del agua! Nosotros llevamos cincuenta años leyendo estos caños." },
+          { "hablante": "cientificos", "texto": "Justamente por eso necesitamos desplegar sensores en la ciénaga ($140M). Si publicamos el boletín ya, alertamos a tiempo; pero si cruzamos nuestros datos con los pescadores, bajamos el margen de error." }
+        ],
+        "opciones": [
+          {
+            "texto": "Publicar boletín abierto y desplegar sensores ($140M)",
+            "requiere_presupuesto": 140,
+            "efectos": { "presupuesto": -140, "arraigo": -5, "respaldo": -9, "riesgo_cuenca": -4, "incertidumbre": -7 },
+            "set_flags": { "confianza_cientificos": 2, "boletin_publico": true },
+            "hablante_respuesta": "cientificos",
+            "respuesta": "Transparencia total. El modelo gana precisión, aunque el titular del 75 % ya empezó a correr por toda la región."
+          },
+          {
+            "texto": "Calibrar Cuenca con los pescadores antes de publicar ($110M)",
+            "requiere_presupuesto": 110,
+            "efectos": { "presupuesto": -110, "arraigo": 6, "respaldo": -2, "riesgo_cuenca": -8, "incertidumbre": -6 },
+            "set_flags": { "confianza_cientificos": 1, "confianza_nativos": 1, "datos_locales_integrados": true },
+            "hablante_respuesta": "pescadores",
+            "respuesta": "Por primera vez un doctor de Bogotá nos pregunta dónde está el barro antes de firmar un informe."
+          },
+          {
+            "texto": "Archivar el informe y rechazar sensores ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": 2, "respaldo": 4, "riesgo_cuenca": 6, "incertidumbre": 12 },
+            "set_flags": { "confianza_cientificos": -2 },
+            "hablante_respuesta": "cientificos",
+            "respuesta": "Ocultar la incertidumbre no detiene la física del río, coordinador. Trabajaremos casi a ciegas."
+          }
+        ]
+      },
+      {
+        "id": "m2_e3_banco_matrona",
+        "escena_personajes": ["banco", "matrona"],
+        "dialogos": [
+          { "hablante": "banco", "texto": "Seamos directos, coordinador. Nuestros comités de riesgo ya conocen el 75 % del ONRH. Asegurar cultivos o renovar hipotecas en el sector bajo hoy es suicidio financiero." },
+          { "hablante": "matrona", "texto": "¡Si ustedes cierran el crédito hoy, doctor Mendoza, mañana se van los jóvenes y nos dejan el pueblo muerto antes de que caiga una gota!" },
+          { "hablante": "banco", "texto": "No hacemos caridad, señora. Si el municipio constituye un fondo de garantía líquida ($260M), mantenemos abiertas las líneas. Si no, congelamos cartera el lunes." }
+        ],
+        "opciones": [
+          {
+            "texto": "Constituir el fondo completo de garantía bancaria ($260M)",
+            "requiere_presupuesto": 260,
+            "efectos": { "presupuesto": -260, "arraigo": 4, "respaldo": 18, "riesgo_cuenca": -5, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "banco",
+            "respuesta": "Trato hecho. El Banco Agrario y la aseguradora sostienen las pólizas de Caño Hondo este año."
+          },
+          {
+            "texto": "Ofrecer garantía parcial solo para pequeños parceleros ($130M)",
+            "requiere_presupuesto": 130,
+            "efectos": { "presupuesto": -130, "arraigo": 2, "respaldo": 6, "riesgo_cuenca": 0, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "banco",
+            "respuesta": "Cubriremos lo básico, pero las tasas subirán y los grandes comercios buscarán salir."
+          },
+          {
+            "texto": "Negarse a subsidiar al banco ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": -7, "respaldo": -22, "riesgo_cuenca": 8, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "banco",
+            "respuesta": "Usted lo ha decidido. El lunes notificamos la suspensión de créditos en zona de riesgo."
+          }
+        ]
+      },
+      {
+        "id": "m2_e4_gato_cientifica",
+        "escena_personajes": ["gato", "cientificos"],
+        "dialogos": [
+          { "hablante": "cientificos", "texto": "Disculpe, coordinador, pero su gato lleva veinte minutos sentado sobre mi tablet mientras corría la simulación Monte Carlo." },
+          { "hablante": "gato", "texto": "Michi presiona con la pata izquierda la tecla Enter, recalcula tres escenarios hidrológicos y suelta un bostezo monumental." },
+          { "hablante": "cientificos", "texto": "Curioso... ese parámetro aleatorio reveló una anomalía en el drenaje norte que no habíamos visto." }
+        ],
+        "opciones": [
+          {
+            "texto": "Financiar inspección rápida en el drenaje norte ($45M)",
+            "requiere_presupuesto": 45,
+            "efectos": { "presupuesto": -45, "arraigo": 1, "respaldo": 2, "riesgo_cuenca": -4, "incertidumbre": -3 },
+            "set_flags": {},
+            "hablante_respuesta": "cientificos",
+            "respuesta": "Confirmado: había un cuello de botella allí. Debería poner al gato en la nómina técnica."
+          },
+          {
+            "texto": "Reírse y darle atún al nuevo analista ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": 2, "respaldo": 0, "riesgo_cuenca": 0, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "gato",
+            "respuesta": "Michi acepta sus honorarios en latas y devuelve la tablet sin un solo rasguño."
+          }
+        ]
+      },
+      {
+        "id": "m2_e5_minga_o_desconfianza",
+        "escena_personajes": ["pescadores"],
+        "condicion_mostrar": { "flag": "confianza_nativos", "operador": ">=", "valor": 1 },
+        "dialogos": [
+          { "hablante": "pescadores", "texto": "Coordinador, como usted nos cumplió en octubre, la asociación de canoeros tiene una propuesta." },
+          { "hablante": "pescadores", "texto": "Podemos limpiar tres brazos secundarios del río usando mano de obra de la vereda. Nos sale por $150M, la mitad de lo que cobra una firma de afuera." }
+        ],
+        "opciones": [
+          {
+            "texto": "Contratar la minga de los pescadores ($150M)",
+            "requiere_presupuesto": 150,
+            "efectos": { "presupuesto": -150, "arraigo": 10, "respaldo": 3, "riesgo_cuenca": -11, "incertidumbre": -2 },
+            "set_flags": { "obra_temprana": true },
+            "hablante_respuesta": "pescadores",
+            "respuesta": "Esa plata se queda en las tiendas del pueblo y el agua vuelve a correr libre."
+          },
+          {
+            "texto": "Guardar caja para las obras grandes de diciembre ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": -2, "respaldo": 0, "riesgo_cuenca": 0, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "pescadores",
+            "respuesta": "Se entiende, coordinador. Avísenos si cambia de parecer antes de que suba más el nivel."
+          }
+        ]
+      },
+      {
+        "id": "m2_e6_reclamo_parceleros",
+        "escena_personajes": ["agricultores", "banco"],
+        "dialogos": [
+          { "hablante": "agricultores", "texto": "Los rumores del 75 % ya llegaron a la plaza de mercado. Los compradores de arroz quieren pagarnos la carga a precio de quiebra." },
+          { "hablante": "banco", "texto": "Es el mercado ajustando expectativas, Aurelio. Cuando un territorio entra en lista roja, nadie quiere quedarse con activos inmóviles." }
+        ],
+        "opciones": [
+          {
+            "texto": "Crear fondo municipal de compra de cosecha ($120M)",
+            "requiere_presupuesto": 120,
+            "efectos": { "presupuesto": -120, "arraigo": 9, "respaldo": 5, "riesgo_cuenca": -2, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "agricultores",
+            "respuesta": "Nos salvó el semestre, coordinador. Nadie va a tener que malvender su tierra esta semana."
+          },
+          {
+            "texto": "Organizar feria directa en la cabecera sin intermediarios ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": 3, "respaldo": -2, "riesgo_cuenca": 0, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "agricultores",
+            "respuesta": "No cubre toda la producción, pero al menos sacamos para el mercado de las familias."
+          }
+        ]
+      },
+      {
+        "id": "m2_e7_cierre_noviembre",
+        "escena_personajes": ["gobierno", "cientificos"],
+        "dialogos": [
+          { "hablante": "gobierno", "texto": "Termina noviembre, coordinador. El Ministerio pide un balance preliminar antes de las lluvias fuertes de diciembre." },
+          { "hablante": "cientificos", "texto": "Cuenca ha recalculado las probabilidades con sus decisiones de este mes. Diciembre será la prueba de fuego para la infraestructura." }
+        ],
+        "opciones": [
+          {
+            "texto": "Declarar alerta amarilla preventiva en todo el municipio ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": 2, "respaldo": -3, "riesgo_cuenca": -3, "incertidumbre": -2 },
+            "set_flags": {},
+            "hablante_respuesta": "cientificos",
+            "respuesta": "Buena decisión operativa. Las brigadas quedan acuarteladas desde hoy."
+          },
+          {
+            "texto": "Mantener normalidad operativa para no asustar al comercio ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": -2, "respaldo": 4, "riesgo_cuenca": 3, "incertidumbre": 1 },
+            "set_flags": {},
+            "hablante_respuesta": "gobierno",
+            "respuesta": "El comercio lo agradece, aunque los técnicos quedan inquietos."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mes": 3,
+    "titulo": "Mes 3 · La Tormenta Perfecta",
+    "subtitulo": "Diciembre 2038 · Lluvias máximas, dilemas finales y criterio de parada",
+    "fondo": "./assets/img/fondos/oficina_mes3.jpg",
+    "introduccion": "El aguacero golpea las tejas de zinc sin descanso. El río supera la cota amarilla y todos entran a tu despacho al mismo tiempo buscando respuestas antes de que cierre el año.",
+    "eventos": [
+      {
+        "id": "m3_e1_sabotaje",
+        "escena_personajes": ["pescadores", "gobierno"],
+        "condicion_mostrar": { "flag": "confianza_nativos", "operador": "<=", "valor": -1 },
+        "dialogos": [
+          { "hablante": "gobierno", "texto": "¡Esto es inaudito, coordinador! Habitantes del sector bajo bloquearon nuestras retroexcavadoras y vaciaron el combustible de dos volquetas." },
+          { "hablante": "pescadores", "texto": "Se lo advertimos desde octubre: ese murallón que diseñaron sin preguntarnos va a represar el agua sobre nuestras casas para salvar las haciendas." },
+          { "hablante": "gobierno", "texto": "O manda a la fuerza pública a despejar o rediseñamos las compuertas pagando sobrecostos inmediatos." }
+        ],
+        "opciones": [
+          {
+            "texto": "Pagar rediseño de compuertas con la comunidad ($180M)",
+            "requiere_presupuesto": 180,
+            "efectos": { "presupuesto": -180, "arraigo": 7, "respaldo": -3, "riesgo_cuenca": -6, "incertidumbre": 0 },
+            "set_flags": { "sabotaje_activo": false },
+            "hablante_respuesta": "pescadores",
+            "respuesta": "Con compuertas hacia la ciénaga sí trabajamos juntos. Se levanta el bloqueo."
+          },
+          {
+            "texto": "Despejar la obra con fuerza pública ($50M)",
+            "requiere_presupuesto": 50,
+            "efectos": { "presupuesto": -50, "arraigo": -18, "respaldo": 4, "riesgo_cuenca": 5, "incertidumbre": 0 },
+            "set_flags": { "sabotaje_activo": true },
+            "hablante_respuesta": "pescadores",
+            "respuesta": "La máquina avanza entre piedras y sirenas. Acaba de partir la vereda en dos."
+          },
+          {
+            "texto": "Suspender la obra para evitar violencia ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": 2, "respaldo": -12, "riesgo_cuenca": 10, "incertidumbre": 0 },
+            "set_flags": { "sabotaje_activo": true },
+            "hablante_respuesta": "gobierno",
+            "respuesta": "El Ministerio congela futuros giros y el jarillón queda abierto en pleno invierno."
+          }
+        ]
+      },
+      {
+        "id": "m3_e2_jarillon_critico",
+        "escena_personajes": ["cientificos", "pescadores"],
+        "dialogos": [
+          { "hablante": "cientificos", "texto": "Coordinador, los piezómetros marcan saturación crítica en el jarillón principal. Sin refuerzo estructural inmediato ($240M), la probabilidad de ruptura se dispara." },
+          { "hablante": "pescadores", "texto": "Ya está filtrando agua chocolatada por la base donde cruza la carretera vieja. Si cede ese tramo, se mete el río entero." }
+        ],
+        "opciones": [
+          {
+            "texto": "Ejecutar refuerzo estructural con geotextil y piedra ($240M)",
+            "requiere_presupuesto": 240,
+            "efectos": { "presupuesto": -240, "arraigo": 5, "respaldo": 9, "riesgo_cuenca": -15, "incertidumbre": -2 },
+            "set_flags": {},
+            "hablante_respuesta": "cientificos",
+            "respuesta": "Las cuadrillas trabajan bajo reflectores toda la noche. El dique recupera margen de seguridad."
+          },
+          {
+            "texto": "Hacer tapado de emergencia con sacos de arena ($85M)",
+            "requiere_presupuesto": 85,
+            "efectos": { "presupuesto": -85, "arraigo": 1, "respaldo": -2, "riesgo_cuenca": -4, "incertidumbre": 1 },
+            "set_flags": {},
+            "hablante_respuesta": "pescadores",
+            "respuesta": "Aguanta esta semana, pero no es solución para los próximos quince años."
+          },
+          {
+            "texto": "Fiar la obra a contratistas locales pagando a vigencias futuras ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": 2, "respaldo": -14, "riesgo_cuenca": -7, "incertidumbre": 2 },
+            "set_flags": { "deuda_contratistas": true },
+            "hablante_respuesta": "cientificos",
+            "respuesta": "Se refuerza el dique, pero comprometes el presupuesto municipal de los próximos tres años."
+          },
+          {
+            "texto": "No invertir más en el jarillón ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": -9, "respaldo": -15, "riesgo_cuenca": 17, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "cientificos",
+            "respuesta": "Dejar caer la defensa física dispara las alarmas de colapso en Cuenca."
+          }
+        ]
+      },
+      {
+        "id": "m3_e3_criterio_parada",
+        "escena_personajes": ["gobierno", "matrona"],
+        "dialogos": [
+          { "hablante": "gobierno", "texto": "Llegó la hora de aplicar el Criterio Técnico de Parada, coordinador. El análisis costo-beneficio dice que seguir defendiendo las casas más bajas es tirar plata al agua." },
+          { "hablante": "gobierno", "texto": "El Ministerio propone declarar inviabilidad en esa franja y financiar reubicación voluntaria asistida en tierra alta ($250M)." },
+          { "hablante": "matrona", "texto": "¡Esas casas tienen tres generaciones, delegado! Pero tampoco quiero enterrar vecinos si llega otra creciente como la del 2010. Usted tiene la última palabra." }
+        ],
+        "opciones": [
+          {
+            "texto": "Financiar reubicación voluntaria digna con títulos ($250M)",
+            "requiere_presupuesto": 250,
+            "efectos": { "presupuesto": -250, "arraigo": -9, "respaldo": 11, "riesgo_cuenca": -15, "incertidumbre": -3 },
+            "set_flags": { "criterio_parada_aplicado": true },
+            "hablante_respuesta": "matrona",
+            "respuesta": "Duele despedir a cuarenta familias de la orilla, pero salen con dignidad y a salvo."
+          },
+          {
+            "texto": "Rechazar la parada y blindar la defensa comunitaria ($180M)",
+            "requiere_presupuesto": 180,
+            "efectos": { "presupuesto": -180, "arraigo": 12, "respaldo": -8, "riesgo_cuenca": -4, "incertidumbre": 3 },
+            "set_flags": { "criterio_parada_aplicado": false },
+            "hablante_respuesta": "matrona",
+            "respuesta": "Nos quedamos en nuestra tierra, coordinador. Que Dios y nuestras obras nos amparen."
+          },
+          {
+            "texto": "Declarar zona inviable en el papel sin fondos de traslado ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": -22, "respaldo": -10, "riesgo_cuenca": 10, "incertidumbre": 0 },
+            "set_flags": { "criterio_parada_aplicado": true },
+            "hablante_respuesta": "matrona",
+            "respuesta": "Nos quitan las ayudas y nos dejan sin plata para irnos. Nos condenaron dos veces."
+          }
+        ]
+      },
+      {
+        "id": "m3_e4_anciano_tormenta",
+        "escena_personajes": ["anciano", "gato"],
+        "dialogos": [
+          { "hablante": "anciano", "texto": "¡Muchacho! Mira cómo se subió el gato al armario más alto y no quiere bajar ni por sardina." },
+          { "hablante": "gato", "texto": "Michi te mira desde lo alto del archivador con las orejas hacia atrás y suelta un maullido grave." },
+          { "hablante": "anciano", "texto": "Cuando los animales buscan techo en diciembre, viene golpe de agua en la madrugada. Revisa las sirenas y los botes hoy mismo." }
+        ],
+        "opciones": [
+          {
+            "texto": "Activar simulacro nocturno y alistar lanchas de rescate ($40M)",
+            "requiere_presupuesto": 40,
+            "efectos": { "presupuesto": -40, "arraigo": 6, "respaldo": 2, "riesgo_cuenca": -5, "incertidumbre": -2 },
+            "set_flags": {},
+            "hablante_respuesta": "anciano",
+            "respuesta": "Así me gusta. Al que madruga y alista canoa, el río no lo coge en paños menores."
+          },
+          {
+            "texto": "Repartir silbatos y organizar turnos vecinales sin gasto ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": 3, "respaldo": 0, "riesgo_cuenca": -2, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "anciano",
+            "respuesta": "Algo es algo. Yo me quedo despierto tomando tinto por si toca sonar la campana."
+          }
+        ]
+      },
+      {
+        "id": "m3_e5_banco_agricultores",
+        "escena_personajes": ["banco", "agricultores"],
+        "dialogos": [
+          { "hablante": "agricultores", "texto": "El nivel freático ya ahogó la mitad de la cosecha de fin de año. En enero vencen los pagarés y no tenemos con qué responder." },
+          { "hablante": "banco", "texto": "Si no hay alivio municipal de cartera ($140M), en enero iniciamos cobro jurídico. La normativa financiera no nos deja margen." }
+        ],
+        "opciones": [
+          {
+            "texto": "Subsidiar rescate de cartera agrícola ($140M)",
+            "requiere_presupuesto": 140,
+            "efectos": { "presupuesto": -140, "arraigo": 11, "respaldo": 9, "riesgo_cuenca": -4, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "agricultores",
+            "respuesta": "Evitó que medio pueblo tuviera que entregar su parcela al banco, coordinador."
+          },
+          {
+            "texto": "Declarar emergencia agropecuaria para congelar cobros 6 meses ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": 2, "respaldo": -11, "riesgo_cuenca": 3, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "banco",
+            "respuesta": "Ganaron tiempo legal, pero el banco cierra toda nueva línea en Caño Hondo."
+          }
+        ]
+      },
+      {
+        "id": "m3_e6_matrona_salud",
+        "escena_personajes": ["matrona"],
+        "dialogos": [
+          { "hablante": "matrona", "texto": "Con el agua empozada detrás de la iglesia brotaron fiebres y hongos en los peladitos. El puesto de salud se quedó sin suero ni toldillos." },
+          { "hablante": "matrona", "texto": "Si no traemos una brigada médica fluvial esta semana ($100M), la gente va a empezar a salir corriendo por pura enfermedad." }
+        ],
+        "opciones": [
+          {
+            "texto": "Desplegar brigada médica y planta potabilizadora ($100M)",
+            "requiere_presupuesto": 100,
+            "efectos": { "presupuesto": -100, "arraigo": 10, "respaldo": 2, "riesgo_cuenca": -2, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "matrona",
+            "respuesta": "En dos días bajaron las fiebres. La gente siente que no está botada a su suerte."
+          },
+          {
+            "texto": "Pedir apoyo gratuito a la Cruz Roja y médicos voluntarios ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": -3, "respaldo": 0, "riesgo_cuenca": 2, "incertidumbre": 0 },
+            "set_flags": {},
+            "hablante_respuesta": "matrona",
+            "respuesta": "Llegarán en diez días. Toca aguantar con remedios caseros mientras tanto."
+          }
+        ]
+      },
+      {
+        "id": "m3_e7_gobernanza_cuenca",
+        "escena_personajes": ["cientificos", "matrona"],
+        "dialogos": [
+          { "hablante": "cientificos", "texto": "Se acaba diciembre, coordinador. Antes de volver a Bogotá, propongo dejar un protocolo abierto: que Cuenca se recalibre cada seis meses con medidores locales ($90M)." },
+          { "hablante": "matrona", "texto": "Es decir, que ese aparato deje de ser un juez invisible y podamos revisarlo nosotros mismos en la Mesa de Riesgo." }
+        ],
+        "opciones": [
+          {
+            "texto": "Instalar observatorio comunitario abierto ($90M)",
+            "requiere_presupuesto": 90,
+            "efectos": { "presupuesto": -90, "arraigo": 7, "respaldo": 6, "riesgo_cuenca": -8, "incertidumbre": -6 },
+            "set_flags": { "datos_locales_integrados": true },
+            "hablante_respuesta": "cientificos",
+            "respuesta": "Queda instalado. El modelo ahora aprende de Caño Hondo en lugar de condenarlo."
+          },
+          {
+            "texto": "Cerrar el año sin gastos adicionales ($0M)",
+            "requiere_presupuesto": 0,
+            "efectos": { "presupuesto": 0, "arraigo": -2, "respaldo": 0, "riesgo_cuenca": 2, "incertidumbre": 3 },
+            "set_flags": {},
+            "hablante_respuesta": "cientificos",
+            "respuesta": "Cerramos las actas de 2038. El resto lo dirá el clima en los próximos quince años."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,308 @@
+:root {
+  --bg-page: #1c1917;
+  --bg-card: #faf6ee;
+  --bg-subtle: #ebe4d5;
+  --bg-paper: #fcf9f2;
+  --bg-dialogue: rgba(20, 18, 16, 0.86);
+
+  --text-main: #1c1917;
+  --text-muted: #57534e;
+  --text-dialogue: #fafaf9;
+
+  --border-color: #d6cebe;
+  --border-strong: #292524;
+
+  --color-money: #22c55e;
+  --color-social: #38bdf8;
+  --color-inst: #a855f7;
+  --color-risk: #ef4444;
+
+  /* Acentos por personaje */
+  --accent-river: #0284c7;
+  --accent-earth: #b45309;
+  --accent-crop: #15803d;
+  --accent-tech: #4f46e5;
+  --accent-bank: #334155;
+  --accent-state: #991b1b;
+  --accent-cat: #d97706;
+  --accent-elder: #6b7280;
+  --accent-press: #0f766e;
+}
+
+html.dark {
+  --bg-page: #090d16;
+  --bg-card: #1e293b;
+  --bg-subtle: #334155;
+  --bg-paper: #161f30;
+  --bg-dialogue: rgba(10, 15, 28, 0.9);
+
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-dialogue: #f8fafc;
+
+  --border-color: #475569;
+  --border-strong: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Header de altura estable */
+.hud-superior {
+  height: 3.5rem;
+  background-color: rgba(24, 21, 18, 0.92);
+  color: #fafaf9;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+.hud-chip {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hud-delta {
+  display: inline-block;
+  min-width: 3.1rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Escenario a pantalla completa real (100vw x 100vh) */
+.escenario-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #1c1917;
+  overflow: hidden;
+}
+
+/* Imagen de fondo ajustada sin zoom exagerado */
+.fondo-escena-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Capa de personajes anclados al borde inferior */
+.capa-personajes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(1rem, 6vw, 7rem);
+  padding: 3.8rem 1rem 0 1rem;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.sprite-personaje {
+  height: 82vh;
+  max-height: 760px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+  transform-origin: bottom center;
+  user-select: none;
+}
+
+.sprite-personaje img {
+  height: 100%;
+  width: auto;
+  max-width: 46vw;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.sprite-activo {
+  filter: brightness(1.04) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.65));
+  transform: scale(1.03) translateY(0);
+  z-index: 12;
+}
+
+.sprite-inactivo {
+  filter: brightness(0.42) grayscale(0.25);
+  transform: scale(0.95) translateY(14px);
+  z-index: 8;
+}
+
+.silueta-placeholder {
+  width: 220px;
+  height: 62vh;
+  border-radius: 18px 18px 0 0;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-bottom: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Caja de diálogo flotante compacta */
+.contenedor-dialogo-flotante {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94vw, 52rem);
+  z-index: 25;
+}
+
+.caja-dialogo {
+  background-color: var(--bg-dialogue);
+  color: var(--text-dialogue);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-top: 3px solid #d97706;
+  border-radius: 1rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+}
+
+.panel-superficie {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.panel-sutil {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.opcion-vn {
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fafaf9;
+  transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+}
+
+.opcion-vn:not(:disabled):hover,
+.opcion-vn:not(:disabled):focus-visible {
+  background-color: rgba(217, 119, 6, 0.32);
+  border-color: #fbbf24;
+  transform: translateX(4px);
+}
+
+.opcion-vn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Periódico 2053 */
+.diario-2053 {
+  background-color: var(--bg-paper);
+  border: 2px solid var(--border-strong);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.diario-cabecera {
+  border-bottom: 3px double var(--border-strong);
+}
+
+@keyframes parpadeoCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-vn {
+  display: inline-block;
+  animation: parpadeoCursor 0.8s infinite;
+}
+
+/* =========================================================
+   PRIMERA PLANA DE PERIÓDICO IMPRESO (EDICIÓN 2053)
+   ========================================================= */
+.diario-2053 {
+  background-color: #f4eedc;
+  background-image:
+    radial-gradient(rgba(68, 56, 38, 0.06) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 252, 240, 0.6) 0%, rgba(226, 215, 188, 0.45) 100%);
+  background-size: 16px 16px, 100% 100%;
+  color: #1c1917;
+  border: 1px solid #8c8270;
+  box-shadow:
+    0 2px 0 #d8cfb8,
+    0 6px 0 #cfc4aa,
+    0 24px 48px rgba(0, 0, 0, 0.65);
+  font-family: 'Times New Roman', Georgia, serif;
+  border-radius: 2px;
+}
+
+html.dark .diario-2053 {
+  background-color: #e9e1cb;
+  color: #1c1917;
+  border-color: #57534e;
+}
+
+.diario-masthead {
+  border-top: 4px double #1c1917;
+  border-bottom: 4px double #1c1917;
+}
+
+.diario-titulo-rotativo {
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.diario-barra-fecha {
+  border-bottom: 2px solid #1c1917;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.diario-titular-principal {
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.diario-capitular::first-letter {
+  float: left;
+  font-size: 3.3rem;
+  line-height: 0.82;
+  padding-top: 0.15rem;
+  padding-right: 0.45rem;
+  font-weight: 900;
+  color: #1c1917;
+}
+
+.diario-columna-divisor {
+  border-color: #9c927e;
+}
+
+.diario-recuadro-entrevista {
+  background-color: rgba(28, 25, 23, 0.045);
+  border: 1px solid #44403c;
+  border-top: 3px solid #1c1917;
+}
+
+.diario-sello-archivo {
+  border: 2px solid #7f1d1d;
+  color: #7f1d1d;
+  transform: rotate(-2deg);
+  font-family: 'Courier New', Courier, monospace;
+}

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mesa de Riesgo: Caño Hondo (2038–2053)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+  <script type="module">
+    import Alpine from 'https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/module.esm.js';
+    import { crearAppCañoHondo } from './src/services/app.js';
+
+    window.Alpine = Alpine;
+    Alpine.data('appCanoHondo', crearAppCañoHondo);
+    Alpine.start();
+  </script>
+</head>
+<body class="min-h-screen flex flex-col" x-data="appCanoHondo" x-init="init()">
+
+  <!-- HUD SUPERIOR FIJO Y DE ALTURA INVARIABLE -->
+  <header class="hud-superior fixed top-0 inset-x-0 z-40 px-3 sm:px-5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 shrink-0">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
+        Caño Hondo · 2038
+      </span>
+      <span
+        x-show="pantalla === 'escena'"
+        class="hidden lg:inline text-xs opacity-75 border-l border-white/20 pl-2.5"
+        x-text="capituloActual?.titulo">
+      </span>
+    </div>
+
+    <!-- 4 Indicadores con espacio reservado para deltas -->
+    <div x-show="pantalla === 'escena' || pantalla === 'transicion_mes'" x-cloak class="flex items-center gap-1.5 sm:gap-2.5 overflow-x-auto">
+      <template x-for="ind in config?.indicadores || []" :key="ind.id">
+        <div class="hud-chip px-2.5 py-1 rounded-md flex items-center gap-1 text-xs sm:text-sm font-bold" :title="ind.etiqueta">
+          <span x-text="ind.icono"></span>
+          <span class="hidden xl:inline opacity-70 font-normal" x-text="ind.etiqueta + ':'"></span>
+          <span x-text="formatearValor(ind)"></span>
+          <span
+            class="hud-delta text-xs font-black"
+            :style="(() => {
+              const d = deltaMostrado(ind.id);
+              if (d === 0) return 'visibility: hidden;';
+              const bueno = ind.invertido ? d < 0 : d > 0;
+              return bueno ? 'color: var(--color-money);' : 'color: var(--color-risk);';
+            })()"
+            x-text="(deltaMostrado(ind.id) > 0 ? '+' : '') + deltaMostrado(ind.id) + (ind.tipo === 'moneda' ? 'M' : '%')">
+          </span>
+        </div>
+      </template>
+    </div>
+
+    <!-- Controles de accesibilidad -->
+    <div class="flex items-center gap-1 shrink-0">
+      <button type="button" @click="ajustarFuente(-10)" class="hud-chip px-2 py-1 rounded text-xs font-bold hover:bg-white/15" aria-label="Reducir letra">A-</button>
+      <button type="button" @click="ajustarFuente(10)" class="hud-chip px-2 py-1 rounded text-xs font-bold hover:bg-white/15" aria-label="Aumentar letra">A+</button>
+      <button type="button" @click="alternarTema()" class="hud-chip px-2 py-1 rounded text-xs font-bold hover:bg-white/15" x-text="temaOscuro ? '☀️' : '🌙'"></button>
+      <button type="button" @click="alternarSonido()" class="hud-chip px-2 py-1 rounded text-xs font-bold hover:bg-white/15" x-text="silenciado ? '🔇' : '🔊'"></button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR DE PANTALLAS DE LECTURA -->
+  <main x-show="pantalla !== 'escena' && pantalla !== 'entrevista'" class="flex-1 max-w-4xl w-full mx-auto px-4 pt-20 pb-8 flex flex-col justify-center">
+
+    <template x-if="cargando">
+      <div class="panel-superficie rounded-xl p-8 text-center font-bold">Abriendo las puertas de la Alcaldía de Caño Hondo...</div>
+    </template>
+
+    <template x-if="errorCarga">
+      <div class="panel-superficie rounded-xl p-6 border-2 border-red-600">
+        <h2 class="font-bold text-red-600 text-lg mb-1">Error cargando archivos</h2>
+        <p class="text-sm" x-text="errorCarga"></p>
+      </div>
+    </template>
+
+    <!-- PANTALLA 1: PORTADA E INTRODUCCIÓN NARRATIVA -->
+    <section x-show="!cargando && !errorCarga && pantalla === 'inicio'" x-cloak>
+      <div class="panel-superficie rounded-xl p-6 sm:p-8 shadow-xl space-y-5 border-t-4" style="border-top-color: #d97706;">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="panel-sutil px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+            La Mojana · Octubre de 2038
+          </span>
+          <span class="text-xs font-bold uppercase tracking-wider opacity-70">
+            Despacho Municipal · Caño Hondo
+          </span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-black leading-tight">
+          Mesa de Riesgo: Caño Hondo
+        </h1>
+
+        <p class="text-base leading-relaxed">
+          Acabas de asumir la coordinación del <strong>Consejo Municipal de Gestión del Riesgo</strong> en Caño Hondo, una vereda ribereña encajonada entre el río y la ciénaga. El sistema nacional <strong>Cuenca</strong> acaba de emitir una alerta temprana: existe un <strong>75 % de probabilidad</strong> de una creciente extraordinaria antes de terminar el año.
+        </p>
+
+        <!-- Casilla introductoria de contexto y rol -->
+        <div class="panel-sutil rounded-lg p-4 sm:p-5 space-y-3 border-l-4" style="border-left-color: #d97706;">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider opacity-80">
+            Tu labor en el despacho durante este trimestre (Octubre – Diciembre)
+          </h2>
+          <ul class="space-y-2 text-sm leading-relaxed">
+            <li>
+              <strong>• Escuchar y decidir en cada audiencia:</strong> Por tu escritorio pasarán pescadores, matronas, parceleros, modeladores del ONRH, banqueros, enviados de Bogotá y hasta el gato del archivo. Cada visita plantea un dilema real con costos y consecuencias.
+            </li>
+            <li>
+              <strong>• Equilibrar cuatro frentes con caja limitada ($280M):</strong> Si el <strong>Respaldo Institucional</strong> cae por debajo del 30 %, el banco retirará créditos y acelerará la ruina del pueblo; si cae el <strong>Arraigo Social</strong>, las familias abandonarán la vereda antes de que suba el agua.
+            </li>
+            <li>
+              <strong>• Afrontar el juicio de la historia:</strong> Al cerrar diciembre veremos qué ocurrió con Caño Hondo quince años después, y responderás ante la prensa por las decisiones tomadas bajo incertidumbre.
+            </li>
+          </ul>
+        </div>
+
+        <div class="pt-1">
+          <button
+            type="button"
+            @click="comenzarSimulacion()"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-lg font-extrabold text-base shadow-lg transition hover:opacity-90"
+            style="background-color: #d97706; color: #ffffff;">
+            Sentarse en el escritorio · Abrir Mes 1 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: TRANSICIÓN ENTRE MESES -->
+    <section x-show="!cargando && !errorCarga && pantalla === 'transicion_mes'" x-cloak>
+      <div class="panel-superficie rounded-xl p-6 sm:p-8 shadow-xl space-y-5">
+        <span class="panel-sutil text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+          Avance del calendario · La Mojana 2038
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black" x-text="capituloActual?.titulo"></h2>
+        <p class="text-base leading-relaxed" x-text="capituloActual?.introduccion"></p>
+        <button
+          type="button"
+          @click="continuarSiguienteMes()"
+          class="px-6 py-3 rounded-lg font-extrabold text-base text-white shadow transition hover:opacity-90"
+          style="background-color: #d97706;">
+          Abrir audiencias del mes →
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4A: LO QUE PASÓ EN 2053 (ANTES DE QUE LLEGUE LA PERIODISTA) -->
+    <section x-show="!cargando && !errorCarga && pantalla === 'resultado_preliminar'" x-cloak class="space-y-6">
+      <template x-if="motor?.desenlace">
+        <div class="panel-superficie rounded-xl p-6 sm:p-8 shadow-xl space-y-5 border-t-4" style="border-top-color: #d97706;">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="panel-sutil text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+              Salto en el tiempo · 15 años después (2053)
+            </span>
+            <span class="text-xs font-bold uppercase tracking-wider opacity-75" x-text="motor.desenlace.portada.etiqueta"></span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-black leading-tight" x-text="motor.desenlace.portada.titular"></h2>
+          <p class="text-base leading-relaxed" x-text="motor.desenlace.portada.bajada"></p>
+
+          <div class="panel-sutil rounded-lg p-4 space-y-2 text-sm">
+            <p x-text="motor.desenlace.portada.cuerpo_agua"></p>
+            <p x-text="motor.desenlace.portada.cuerpo_social"></p>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t" style="border-color: var(--border-color);">
+            <p class="text-sm font-medium opacity-85">
+              Una cronista de <em>El Cronista de La Mojana</em> acaba de pedir una entrevista sobre aquel trimestre de 2038...
+            </p>
+            <button
+              type="button"
+              @click="abrirEntrevistaPeriodista()"
+              class="px-6 py-3 rounded-lg font-extrabold text-sm sm:text-base text-white shadow transition hover:opacity-90"
+              style="background-color: var(--accent-press);">
+              Recibir a la periodista →
+            </button>
+          </div>
+        </div>
+      </template>
+    </section>
+
+    <!-- PANTALLA 5: EDICIÓN IMPRESA DEL PERIÓDICO DE 2053 -->
+    <section x-show="!cargando && !errorCarga && pantalla === 'final'" x-cloak class="space-y-6">
+      <template x-if="motor?.desenlace">
+        <div class="space-y-6">
+          <article class="diario-2053 p-5 sm:p-9 space-y-5">
+
+            <!-- Cabecera clásica de periódico (Masthead con orejas laterales) -->
+            <header class="space-y-2">
+              <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-3 pb-2">
+                <!-- Oreja izquierda -->
+                <div class="hidden sm:block sm:col-span-3 border border-stone-700 p-2 text-[10px] leading-tight uppercase font-sans">
+                  <div class="font-black border-b border-stone-700 pb-0.5 mb-1">Boletín Hidrológico</div>
+                  <div>Río Cauca · Ciénaga de Caño Hondo</div>
+                  <div class="italic opacity-80">Archivo Hemeroteca Regional</div>
+                </div>
+
+                <!-- Nombre del diario -->
+                <div class="sm:col-span-6 text-center">
+                  <p class="text-[10px] uppercase tracking-[0.28em] font-sans font-bold opacity-75">
+                    La voz independiente del bajo San Jorge y La Mojana
+                  </p>
+                  <h2 class="diario-titulo-rotativo text-3xl sm:text-5xl font-black my-1">
+                    El Cronista de La Mojana
+                  </h2>
+                </div>
+
+                <!-- Oreja derecha / Sello -->
+                <div class="hidden sm:flex sm:col-span-3 justify-end">
+                  <div class="diario-sello-archivo px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider text-center leading-tight">
+                    Edición Especial<br/>15 Años · 2038–2053
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cinta de fecha, número y precio -->
+              <div class="diario-masthead diario-barra-fecha py-1.5 px-1 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+                <span>Año XLVIII · N.º 14.892</span>
+                <span>Caño Hondo, Sucre · Noviembre de 2053</span>
+                <span>Edición Conmemorativa</span>
+              </div>
+            </header>
+
+            <!-- Antetítulo, Titular Gigante y Bajada -->
+            <div class="text-center space-y-2 pb-3 border-b-2 border-stone-800">
+              <p class="text-xs font-sans font-black uppercase tracking-[0.2em] text-red-900" x-text="'◆ ' + motor.desenlace.portada.etiqueta + ' ◆'"></p>
+              <h1 class="diario-titular-principal text-3xl sm:text-5xl font-black uppercase" x-text="motor.desenlace.portada.titular"></h1>
+              <p class="text-base sm:text-xl italic max-w-3xl mx-auto leading-snug pt-1" x-text="motor.desenlace.portada.bajada"></p>
+            </div>
+
+            <!-- Cuerpo principal en 3 columnas de prensa con filetes verticales -->
+            <div class="grid md:grid-cols-12 gap-5 pt-1">
+              <!-- Columna 1: Crónica del agua -->
+              <div class="md:col-span-4 md:border-r diario-columna-divisor md:pr-4 space-y-2">
+                <h3 class="font-sans font-black uppercase text-xs tracking-wider border-b border-stone-800 pb-1">
+                  I. El río y la defensa civil
+                </h3>
+                <p class="text-[11px] font-sans uppercase tracking-wider opacity-70">
+                  Por Redacción Regional
+                </p>
+                <p class="diario-capitular text-sm sm:text-[15px] leading-relaxed text-justify" x-text="motor.desenlace.portada.cuerpo_agua"></p>
+              </div>
+
+              <!-- Columna 2: Crónica social y financiera -->
+              <div class="md:col-span-4 md:border-r diario-columna-divisor md:pr-4 space-y-2">
+                <h3 class="font-sans font-black uppercase text-xs tracking-wider border-b border-stone-800 pb-1">
+                  II. El saldo en la vereda
+                </h3>
+                <p class="text-[11px] font-sans uppercase tracking-wider opacity-70">
+                  Informe Especial · Economía y Arraigo
+                </p>
+                <p class="text-sm sm:text-[15px] leading-relaxed text-justify" x-text="motor.desenlace.portada.cuerpo_social"></p>
+              </div>
+
+              <!-- Columna 3: Recuadro de la entrevista de Valeria Ríos -->
+              <aside class="md:col-span-4 diario-recuadro-entrevista p-3.5 space-y-3">
+                <div class="border-b border-stone-800 pb-1.5">
+                  <span class="text-[10px] font-sans font-black uppercase tracking-widest bg-stone-900 text-amber-50 px-1.5 py-0.5">
+                    Entrevista Exclusiva
+                  </span>
+                  <h3 class="font-black text-base leading-tight mt-1">
+                    «Así gobernamos aquella alerta»
+                  </h3>
+                  <p class="text-[11px] italic opacity-80">Por Valeria Ríos, Cronista</p>
+                </div>
+
+                <div class="space-y-3">
+                  <template x-for="(item, i) in respuestasPeriodista" :key="i">
+                    <div class="space-y-1 text-xs leading-relaxed border-b border-stone-400/60 pb-2.5 last:border-b-0 last:pb-0">
+                      <p class="font-sans font-bold text-[11px] opacity-80" x-text="'— ' + item.pregunta"></p>
+                      <p class="italic font-semibold text-stone-900" x-text="'«' + item.respuesta + '»'"></p>
+                    </div>
+                  </template>
+                </div>
+              </aside>
+            </div>
+
+            <!-- Pie de primera plana: Voces de la vereda en columnas -->
+            <footer class="pt-3 border-t-2 border-stone-900 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-sans font-black uppercase text-xs tracking-widest">
+                  Voces de Caño Hondo · Testimonios recogidos en la plaza
+                </h3>
+                <span class="text-[10px] font-mono uppercase opacity-70">Pág. 1 · Continúa en pág. 4</span>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-4 pt-1">
+                <template x-for="(cita, i) in motor.desenlace.testimonios" :key="i">
+                  <blockquote class="text-xs sm:text-[13px] leading-snug italic border-l-2 border-stone-800 pl-2.5" x-text="cita"></blockquote>
+                </template>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Botón limpio de cierre -->
+          <div class="flex justify-end">
+            <button
+              type="button"
+              @click="reiniciarTodo()"
+              class="px-6 py-3 rounded-lg font-extrabold text-sm sm:text-base text-white shadow-lg transition hover:opacity-90"
+              style="background-color: #d97706;">
+              Volver a jugar →
+            </button>
+          </div>
+        </div>
+      </template>
+    </section>
+  </main>
+
+  <!-- PANTALLA 2: ESCENARIO A PANTALLA COMPLETA (NOVELA VISUAL) -->
+  <section
+    x-show="!cargando && !errorCarga && pantalla === 'escena' && eventoActual"
+    x-cloak
+    class="escenario-fullscreen">
+
+    <!-- Imagen de fondo del mes actual -->
+    <img
+      x-show="capituloActual?.fondo"
+      :src="capituloActual?.fondo"
+      alt=""
+      class="fondo-escena-img" />
+
+    <div class="fixed top-16 inset-x-4 sm:inset-x-6 flex items-center justify-between text-white text-xs font-bold z-20 pointer-events-none">
+      <span class="bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full border border-white/15" x-text="capituloActual?.subtitulo"></span>
+      <span class="bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full border border-white/15">
+        Audiencia <span x-text="motor.indiceEvento + 1"></span> / <span x-text="capituloActual?.eventos?.length || 0"></span>
+      </span>
+    </div>
+
+    <div class="capa-personajes" @click="avanzarDialogo()">
+      <template x-for="idPers in eventoActual?.escena_personajes || []" :key="idPers">
+        <div
+          class="sprite-personaje"
+          :class="esHablanteActivo(idPers) ? 'sprite-activo' : 'sprite-inactivo'">
+
+          <template x-if="personajes[idPers]?.imagen && !imagenesFallidas[idPers]">
+            <img
+              :src="personajes[idPers].imagen"
+              :alt="personajes[idPers]?.nombre || ''"
+              @error="marcarImagenFallida(idPers)" />
+          </template>
+
+          <template x-if="imagenesFallidas[idPers]">
+            <div
+              class="silueta-placeholder"
+              :style="`background-color: ${personajes[idPers]?.color_acento || '#44403c'};`">
+              <strong class="text-lg" x-text="personajes[idPers]?.nombre"></strong>
+              <span class="text-xs opacity-80 mt-2" x-text="personajes[idPers]?.imagen"></span>
+            </div>
+          </template>
+        </div>
+      </template>
+    </div>
+
+    <div class="contenedor-dialogo-flotante">
+      <div class="caja-dialogo p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span
+              class="px-2.5 py-0.5 rounded font-extrabold text-xs sm:text-sm uppercase tracking-wide text-white shadow"
+              :style="`background-color: ${colorHablanteActual()};`"
+              x-text="nombreHablanteActual()">
+            </span>
+            <span class="text-xs opacity-75 hidden sm:inline" x-text="cargoHablanteActual()"></span>
+          </div>
+
+          <button
+            x-show="faseEscena !== 'decision'"
+            type="button"
+            @click="avanzarDialogo()"
+            class="px-3 py-1 rounded text-xs font-extrabold uppercase tracking-wider bg-amber-600 hover:bg-amber-500 text-white transition">
+            <span x-text="escribiendo ? 'Saltar' : (faseEscena === 'reaccion' ? 'Siguiente →' : 'Continuar ▾')"></span>
+          </button>
+        </div>
+
+        <div
+          x-show="faseEscena === 'dialogo' || faseEscena === 'reaccion'"
+          @click="avanzarDialogo()"
+          class="min-h-[3.5rem] text-sm sm:text-base leading-relaxed cursor-pointer select-none">
+          <span x-text="textoVisible"></span><span class="cursor-vn">▌</span>
+        </div>
+
+        <template x-if="faseEscena === 'reaccion' && alertasReaccion.length > 0">
+          <div class="rounded px-3 py-1.5 text-xs font-bold bg-red-950/90 border border-red-500 text-red-200">
+            <template x-for="(al, idx) in alertasReaccion" :key="idx">
+              <p x-text="'⚠️ ' + al"></p>
+            </template>
+          </div>
+        </template>
+
+        <div x-show="faseEscena === 'decision'" class="space-y-2">
+          <p class="text-[11px] uppercase tracking-wider font-bold text-amber-400">
+            Tu decisión (pasa el cursor para simular impacto en la barra superior):
+          </p>
+
+          <template x-if="previewActiva && previewActiva.alertas.length > 0">
+            <p class="text-xs font-bold text-red-300" x-text="'⚡ ' + previewActiva.alertas[0]"></p>
+          </template>
+
+          <div class="grid gap-1.5">
+            <template x-for="(opcion, idx) in eventoActual?.opciones || []" :key="idx">
+              <button
+                type="button"
+                :disabled="!motor.puedePagar(opcion)"
+                @mouseenter="previsualizar(opcion)"
+                @mouseleave="limpiarPreview()"
+                @focus="previsualizar(opcion)"
+                @blur="limpiarPreview()"
+                @click="elegirOpcion(opcion)"
+                class="opcion-vn w-full text-left px-3.5 py-2.5 rounded-lg flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+                <span x-text="'▸ ' + opcion.texto"></span>
+                <span
+                  x-show="!motor.puedePagar(opcion)"
+                  class="text-[11px] px-2 py-0.5 rounded bg-red-900/90 text-red-200 shrink-0">
+                  Sin fondos
+                </span>
+              </button>
+            </template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 4B: ENTREVISTA CON LA PERIODISTA (DESPUÉS DE VER EL DESENLACE) -->
+  <section
+    x-show="!cargando && !errorCarga && pantalla === 'entrevista'"
+    x-cloak
+    class="escenario-fullscreen">
+
+    <img
+      src="./assets/img/fondos/oficina_mes1.jpg"
+      alt=""
+      class="fondo-escena-img" />
+
+    <div class="fixed top-16 inset-x-4 sm:inset-x-6 flex items-center justify-between text-white text-xs font-bold z-20 pointer-events-none">
+      <span class="bg-black/65 backdrop-blur-sm px-3 py-1 rounded-full border border-white/15">
+        Noviembre de 2053 · Entrevista Conmemorativa
+      </span>
+      <span
+        x-show="fasePeriodista === 'preguntas'"
+        class="bg-black/65 backdrop-blur-sm px-3 py-1 rounded-full border border-white/15">
+        Pregunta <span x-text="indicePreguntaPeriodista + 1"></span> / <span x-text="config?.entrevista_periodista?.length || 2"></span>
+      </span>
+    </div>
+
+    <!-- Sprite de Valeria Ríos -->
+    <div class="capa-personajes" @click="fasePeriodista === 'intro' ? avanzarIntroPeriodista() : completarTextoInstantaneo()">
+      <div class="sprite-personaje sprite-activo">
+        <template x-if="personajes['periodista']?.imagen && !imagenesFallidas['periodista']">
+          <img
+            :src="personajes['periodista'].imagen"
+            :alt="personajes['periodista']?.nombre || 'Valeria Ríos'"
+            @error="marcarImagenFallida('periodista')" />
+        </template>
+        <template x-if="imagenesFallidas['periodista']">
+          <div class="silueta-placeholder" style="background-color: var(--accent-press);">
+            <strong class="text-lg">Valeria Ríos</strong>
+            <span class="text-xs opacity-80 mt-2">./assets/img/personajes/periodista.png</span>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <div class="contenedor-dialogo-flotante">
+      <div class="caja-dialogo p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded font-extrabold text-xs sm:text-sm uppercase tracking-wide text-white shadow" style="background-color: var(--accent-press);">
+              Valeria Ríos
+            </span>
+            <span class="text-xs opacity-75">Cronista · El Cronista de La Mojana</span>
+          </div>
+
+          <button
+            x-show="fasePeriodista === 'intro'"
+            type="button"
+            @click="avanzarIntroPeriodista()"
+            class="px-3 py-1 rounded text-xs font-extrabold uppercase tracking-wider bg-teal-600 hover:bg-teal-500 text-white transition">
+            <span x-text="escribiendo ? 'Saltar' : 'Continuar ▾'"></span>
+          </button>
+        </div>
+
+        <p
+          @click="fasePeriodista === 'intro' ? avanzarIntroPeriodista() : completarTextoInstantaneo()"
+          class="min-h-[3.5rem] text-sm sm:text-base leading-relaxed cursor-pointer select-none">
+          <span x-text="textoVisible"></span><span class="cursor-vn">▌</span>
+        </p>
+
+        <div x-show="fasePeriodista === 'preguntas'" class="space-y-2 pt-1">
+          <textarea
+            rows="2"
+            x-model="respuestaActualPeriodista"
+            :placeholder="config?.entrevista_periodista?.[indicePreguntaPeriodista]?.placeholder || 'Escribe tu declaración...'"
+            class="w-full rounded-lg p-2.5 text-sm bg-black/50 border border-white/25 text-white placeholder-white/45 focus:outline-none focus:border-amber-400"></textarea>
+
+          <div class="flex justify-end">
+            <button
+              type="button"
+              @click="enviarRespuestaPeriodista()"
+              class="px-5 py-2 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-teal-600 hover:bg-teal-500 text-white transition">
+              <span x-text="indicePreguntaPeriodista + 1 < (config?.entrevista_periodista?.length || 2) ? 'Responder y seguir →' : 'Publicar periódico de 2053 →'"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

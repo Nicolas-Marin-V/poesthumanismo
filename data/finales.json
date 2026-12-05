@@ -1,0 +1,44 @@
+{
+  "portadas": {
+    "resiliencia_viva": {
+      "id": "resiliencia_viva",
+      "etiqueta": "EQUILIBRIO ADAPTATIVO",
+      "titular": "CAÑO HONDO SIGUE EN PIE: EL RÍO SUBIÓ, PERO EL PUEBLO NO SE RINDIÓ",
+      "bajada": "Quince años después del boletín del 75 %, la combinación de caños rehabilitados, vigilancia comunitaria y crédito sostenido evitó tanto el colapso físico como el abandono.",
+      "cuerpo_agua": "Durante la creciente histórica de 2047, los caños despejados y el jarillón reforzado amortiguaron el golpe del agua sin víctimas fatales.",
+      "cuerpo_social": "El Banco Agrario mantuvo sus líneas activas tras verificar la reducción real del riesgo, demostrando que el pronóstico de Cuenca no era una condena inevitable."
+    },
+    "territorio_vaciado": {
+      "id": "territorio_vaciado",
+      "etiqueta": "PROFECÍA AUTOCUMPLIDA",
+      "titular": "EL PUEBLO FANTASMA QUE EL BANCO VACIÓ ANTES QUE EL RÍO",
+      "bajada": "El sector bajo de Caño Hondo es hoy casi inhabitable, pero no porque el agua arrasara las casas: la retirada de créditos, seguros y obra pública expulsó a quienes podían irse.",
+      "cuerpo_agua": "Irónicamente, las crecientes de la última década fueron moderadas, pero la falta de mantenimiento terminó deteriorando los diques abandonados.",
+      "cuerpo_social": "Solo permanecieron en el sector bajo las familias sin recursos para migrar, cargando solas con la precariedad que el modelo Cuenca había anticipado."
+    },
+    "creciente_sin_preparacion": {
+      "id": "creciente_sin_preparacion",
+      "etiqueta": "EL COSTO HUMANO DE LA OMISIÓN",
+      "titular": "MADRUGADA DE SIRENAS Y BALSAS: LA CRECIENTE QUE NADIE QUISO CREER",
+      "bajada": "El pronóstico del 75 % resultó acertado. La falta de defensas suficientes y la resistencia a reubicar zonas críticas dejaron cientos de damnificados tras el rompimiento del jarillón.",
+      "cuerpo_agua": "El agua superó las cotas históricas en noviembre de 2049, arrasando cultivos y obligando a evacuaciones nocturnas de emergencia.",
+      "cuerpo_social": "Aunque las familias conservaron su arraigo hasta el último día, el precio de subestimar la amenaza recayó sobre sus hogares y medios de vida."
+    },
+    "futuro_incierto": {
+      "id": "futuro_incierto",
+      "etiqueta": "TRANSICIÓN INCOMPLETA",
+      "titular": "MITAD EN TIERRA ALTA, MITAD EN EL AGUA: LA VEREDA PARTIDA EN DOS",
+      "bajada": "Ni catástrofe total ni salvación definitiva. Quince años después, Caño Hondo sobrevive entre obras a medias, reubicaciones parciales y una incertidumbre que nunca desapareció.",
+      "cuerpo_agua": "Las obras ejecutadas contuvieron las lluvias ordinarias, aunque cada temporada invernal vuelve a poner al límite el presupuesto municipal.",
+      "cuerpo_social": "Mientras un sector logró trasladarse con garantías, quienes se quedaron siguen negociando año tras año con el banco y el modelo Cuenca."
+    }
+  },
+  "testimonios_flags": {
+    "datos_locales_integrados": "«Cuando juntamos el mapa satelital con la memoria de los pescadores y del abuelo Jacinto, Cuenca dejó de ser un oráculo ciego» — Dra. Clara Valdés (ONRH).",
+    "sin_datos_locales": "«El modelo calculó todo desde un satélite en Bogotá, pero nunca entendió cómo respiran nuestras ciénagas» — Don Teófilo.",
+    "sabotaje_activo": "«Quisieron meter máquinas sin escuchar a la vereda y terminaron partiendo la comunidad en dos» — Doña Eulalia.",
+    "criterio_parada_aplicado": "«Duele dejar la orilla donde nacimos, pero al menos salimos con título, crédito y sin perder una sola vida» — Familia reubicada.",
+    "deuda_contratistas": "«El dique aguantó, pero el municipio pasó cinco años pagando las vigencias futuras de diciembre de 2038» — Contraloría Departamental.",
+    "comodin_final": "Posdata de la redacción: Michi, el gato de la alcaldía, se jubiló en 2044 tras sobrevivir a tres crecientes sobre el archivo municipal; el Abuelo Jacinto aún jura que él avisó primero."
+  }
+}
